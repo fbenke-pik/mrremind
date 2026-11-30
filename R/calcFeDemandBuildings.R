@@ -24,8 +24,8 @@ calcFeDemandBuildings <- function(subtype, scenario) {
   buildings  <- readSource("EdgeBuildings", subtype = "FE", subset = scenario)
 
   # Aggregate to 5-year averages to suppress volatility
-  buildings <- toolAggregateTimeSteps(buildings)
-  ononspec <- toolAggregateTimeSteps(ononspec)
+  # buildings <- toolAggregateTimeSteps(buildings)
+  # ononspec <- toolAggregateTimeSteps(ononspec)
 
   # For each scenario add the rcp scenarios present in buildings to stationary
   ononspec <- do.call(mbind, lapply(scenario, function(scen) {
